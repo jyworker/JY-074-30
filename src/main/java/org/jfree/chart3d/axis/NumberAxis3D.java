@@ -549,7 +549,9 @@ public class NumberAxis3D extends AbstractValueAxis3D implements ValueAxis3D,
             while (!done) {
                 if (this.tickSelector.previous()) {
                     // estimate the label widths, and do they overlap?
-                    Format f = this.tickSelector.getCurrentTickLabelFormat();
+                    Format f = DEFAULT_TICK_LABEL_FORMATTER.equals(this.tickLabelFormatter) 
+                            ? this.tickSelector.getCurrentTickLabelFormat()
+                            : this.tickLabelFormatter;
                     String s0 = f.format(this.range.getMin());
                     String s1 = f.format(this.range.getMax());
                     double w0 = fm.stringWidth(s0);
